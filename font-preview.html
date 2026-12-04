@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>アンダービーチ｜フォントを見比べる</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{color-scheme:light;--green:#174735;--ink:#203c30;--muted:#52685b;--line:#cedbd2;--paper:#f1f5ef}*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;color:var(--ink);background:var(--paper)}body{display:grid;grid-template-rows:auto minmax(0,1fr)}button,input,select,textarea{font:inherit;color:inherit}button,select{font-size:14px;min-height:44px;border:1px solid #b7c9bb;background:#fff;border-radius:7px}button{padding:9px 14px;cursor:pointer;font-weight:700}button:hover{background:#edf4e8}button[aria-pressed=true],.primary{background:var(--green);border-color:var(--green);color:#fff}.primary:hover{background:#255d44}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c3902e;outline-offset:3px}select{appearance:none;padding:9px 33px 9px 12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23174735' stroke-width='1.7'/%3E%3C/svg%3E");background-size:16px;background-position:right 10px center;background-repeat:no-repeat;max-width:100%}.editor{background:#fff;border-bottom:1px solid var(--line);padding:15px 22px;max-height:48dvh;overflow:auto;z-index:2}.title-row{display:flex;align-items:center;gap:16px;justify-content:space-between}.title-row h1{font-size:19px;margin:0}.title-row a{font-size:14px;text-underline-offset:4px}.intro{font-size:14px;color:var(--muted);line-height:1.7;margin:7px 0 12px}.presets,.tools,.options,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.presets{margin-bottom:12px}.presets button{padding-inline:15px}.options{gap:12px 18px}.options label{font-size:14px;display:flex;align-items:center;gap:8px}.actions{margin-top:12px}.status{font-size:14px;color:var(--muted);margin:0;line-height:1.6}.share-output{margin:10px 0 0;padding:12px;background:#f2f6ee;border:1px solid var(--line);border-radius:7px}.share-output label{display:block;font-size:14px;margin-bottom:5px}.share-output input{width:100%;padding:10px;border:1px solid #b7c9bb;background:#fff;font-size:14px}.share-output p{font-size:14px;margin:7px 0}.stage{min-height:0;overflow:hidden;display:flex;justify-content:center;padding:0}.stage.mobile{padding:10px}iframe{width:100%;height:100%;border:0;background:#fff;display:block;min-height:0}.stage.mobile iframe{width:390px;max-width:100%;box-shadow:0 3px 25px #173c2a20}.samples{overflow:auto;min-height:0;padding:30px 22px 65px}.samples[hidden],.stage[hidden],.share-output[hidden]{display:none}.samples-inner{max-width:1200px;margin:auto}.samples-intro{font-size:15px;line-height:1.8;margin:0 0 20px}.sample-input{width:100%;min-height:80px;padding:12px 15px;background:#fff;border:1px solid #b7c9bb;border-radius:7px;font-size:16px;line-height:1.7;margin:8px 0 25px;resize:vertical}.sample-label{font-size:14px;font-weight:700}.sample-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.sample-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.sample-card>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#f9fbf7;border-bottom:1px solid var(--line)}.sample-card>header strong{font-size:15px}.sample-card>header button{min-height:36px;padding:5px 10px}.sample-content{padding:25px;line-height:1.85;overflow-wrap:anywhere}.sample-content h2{font-size:30px;line-height:1.65;margin:0 0 20px;font-weight:700}.sample-content p{margin:0;font-size:16px;white-space:pre-wrap}.sample-content .mini{margin-top:22px;padding:13px 17px;background:#174735;color:#fff;width:max-content;max-width:100%;font-size:16px;font-weight:700}.sample-content .number{margin-top:16px;font-size:23px}.save-note{font-size:13px;margin-left:auto;color:var(--muted)}.loading{padding:15px;font-size:14px}details{font-size:14px;margin-top:10px;color:var(--muted)}summary{cursor:pointer;width:max-content}details p{margin:6px 0;line-height:1.7}@media(max-width:700px){.editor{padding:11px 12px;max-height:53dvh}.title-row h1{font-size:17px}.title-row a{font-size:13px}.intro{margin:6px 0 9px}.presets{flex-wrap:nowrap;overflow:auto;padding-bottom:4px;margin-bottom:9px}.presets button{white-space:nowrap;flex:none;min-height:40px;font-size:14px}.options{gap:8px 12px}.options label{font-size:14px;gap:5px}.options select{max-width:205px;font-size:14px}.actions{margin-top:9px}.status{width:100%;font-size:14px}.save-note{margin-left:0}.stage.mobile{padding:0}.sample-grid{grid-template-columns:1fr}.samples{padding:23px 12px 50px}.sample-content{padding:20px}.sample-content h2{font-size:27px}.title-row{gap:8px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="editor">
+<div class="title-row"><h1>フォントを見比べる</h1><a href="./" target="_blank" rel="noopener">サイトを開く</a></div>
+<p class="intro">ボタンを選ぶと、下のサイトに反映されます。見出しと本文を別々に指定できます。</p>
+<div class="presets" id="presets" role="group" aria-label="フォントの組み合わせ"></div>
+<div class="options">
+<label for="heading">見出し<select id="heading"></select></label>
+<label for="body-font">本文<select id="body-font"></select></label>
+<label for="view">確認方法<select id="view"><option value="site">実際のサイト</option><option value="samples">並べて比較</option></select></label>
+<label for="width">表示幅<select id="width"><option value="desktop">画面に合わせる</option><option value="mobile">スマホ幅</option></select></label>
+<label for="page">ページ<select id="page"><option value="./">トップページ</option><option value="./price.html">料金表</option><option value="./estimate.html">料金シミュレーター</option><option value="./sentei.html">剪定について</option></select></label>
+</div>
+<div class="actions"><button class="primary" id="share" type="button">この組み合わせのリンクをコピー</button><button id="reset" type="button">現在のフォントに戻す</button><p class="status" id="status" role="status" aria-live="polite">準備しています。</p><span class="save-note" id="save-note">選択はこのブラウザに保存</span></div>
+<div class="share-output" id="share-output" hidden><label for="share-url">共有リンク</label><input id="share-url" readonly><p id="share-instruction">コピーして、このチャットに貼り付けてください。</p></div>
+<details><summary>比較について</summary><p>選択は比較ページ内に適用されます。ロゴ画像の文字はそのままです。Webフォントは初回の読み込みに少し時間がかかります。「現在のフォント」は端末によって見た目が異なります。見出しの指定は大見出し・小見出しに適用し、サイズや余白は元の設定で比較します。</p></details>
+</header>
+<main class="stage" id="stage"><iframe id="preview" title="選択したフォントでのサイトプレビュー" src="about:blank"></iframe></main>
+<section class="samples" id="samples" aria-label="フォントを並べて比較" hidden><div class="samples-inner"><p class="samples-intro">同じ文章・同じサイズで比較できます。「この書体で見る」で見出しと本文をまとめて切り替えます。</p><label class="sample-label" for="sample-text">比べたい文章（自由に変更できます）</label><textarea class="sample-input" id="sample-text">川越市を中心に、庭木1本からお手入れします。剪定・刈込・伐採など、お庭のことをお気軽にご相談ください。</textarea><div class="sample-grid" id="sample-grid"></div></div></section>
+<script>
+(()=>{
+'use strict';
+const key='underbeech.font-preview.v1';
+const fonts={
+current:{label:'現在のフォント',family:'"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif'},
+noto:{label:'Noto Sans JP',family:'"Noto Sans JP",sans-serif',google:'Noto Sans JP'},
+kaku:{label:'ZEN角ゴシック New',family:'"Zen Kaku Gothic New",sans-serif',google:'Zen Kaku Gothic New'},
+maru:{label:'ZEN丸ゴシック',family:'"Zen Maru Gothic",sans-serif',google:'Zen Maru Gothic'},
+serif:{label:'Noto Serif JP（明朝）',family:'"Noto Serif JP",serif',google:'Noto Serif JP'}
+};
+const presets=[['current','現在のフォント','current','current'],['noto','すっきり','noto','noto'],['kaku','やわらかな角ゴシック','kaku','kaku'],['maru','丸ゴシック','maru','maru'],['serif','明朝の見出し','serif','noto'],['all-serif','全体を明朝','serif','serif']];
+const $=id=>document.getElementById(id),frame=$('preview');
+const pages=new Set(['./','./price.html','./estimate.html','./sentei.html']);
+let state={h:'current',b:'current',width:'desktop',view:'site',page:'./'},revision=0,frameLoading=true;
+const loadedLinks=new WeakMap(),fontRequests=new WeakMap();
+function normalize(s){return {h:fonts[s?.h]?s.h:'current',b:fonts[s?.b]?s.b:'current',width:s?.width==='mobile'?'mobile':'desktop',view:s?.view==='samples'?'samples':'site',page:pages.has(s?.page)?s.page:'./'}}
+function readHash(){const params=new URLSearchParams(location.hash.slice(1));if(!params.has('h')&&!params.has('b'))return null;return normalize(Object.fromEntries(params))}
+try{const saved=localStorage.getItem(key);if(saved)state=normalize(JSON.parse(saved))}catch(e){}
+state=readHash()||state;
+function shareURL(){const url=new URL(location.href);url.hash=new URLSearchParams(state).toString();return url.href}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){$('save-note').textContent='保存には共有リンクをご利用ください'}history.replaceState(null,'',shareURL())}
+function note(message){$('status').textContent=message}
+function ensureFont(doc,id){
+ const name=fonts[id].google;if(!name)return Promise.resolve(true);
+ let map=fontRequests.get(doc);if(!map){map=new Map();fontRequests.set(doc,map)}
+ if(map.has(id))return map.get(id);
+ const promise=new Promise(resolve=>{
+  let settled=false;const done=ok=>{if(!settled){settled=true;resolve(ok)}};
+  const link=doc.createElement('link');link.rel='stylesheet';link.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(name).replace(/%20/g,'+')+':wght@400;500;700&display=swap';
+  const timer=setTimeout(()=>done(false),18000);
+  link.onerror=()=>{clearTimeout(timer);done(false)};
+  link.onload=async()=>{try{const result=await Promise.all([doc.fonts.load('400 16px "'+name+'"','庭木の剪定'),doc.fonts.load('700 32px "'+name+'"','庭木の剪定')]);clearTimeout(timer);done(result.every(a=>a.length>0))}catch(e){clearTimeout(timer);done(false)}};
+  doc.head.appendChild(link);
+ });map.set(id,promise);promise.then(ok=>{if(!ok)map.delete(id)});return promise;
+}
+function drawControls(){
+ $('heading').value=state.h;$('body-font').value=state.b;$('width').value=state.width;$('view').value=state.view;$('page').value=state.page;
+ document.querySelectorAll('[data-preset]').forEach(button=>{const p=presets.find(p=>p[0]===button.dataset.preset);button.setAttribute('aria-pressed',String(p[2]===state.h&&p[3]===state.b))});
+ $('stage').classList.toggle('mobile',state.width==='mobile');$('stage').hidden=state.view!=='site';$('samples').hidden=state.view!=='samples';
+ $('width').disabled=state.view!=='site';$('page').disabled=state.view!=='site';
+}
+function frameDoc(){try{const doc=frame.contentDocument;if(!doc||!doc.body||doc.URL==='about:blank')return null;return doc}catch(e){return null}}
+function styleForFrame(doc){
+ let style=doc.getElementById('underbeech-font-comparison-style');if(!style){style=doc.createElement('style');style.id='underbeech-font-comparison-style';doc.head.appendChild(style)}
+ const body=state.b==='current'?'':'html body,html body button,html body input,html body select,html body textarea,html body a,html body summary,html body table{font-family:'+fonts[state.b].family+'!important}';
+ const heading=state.h==='current'?(state.b==='current'?'':fonts.current.family):fonts[state.h].family;
+ style.textContent=body+(heading?'html body h1,html body h1 *,html body h2,html body h2 *,html body h3,html body h3 *,html body h4,html body h4 *{font-family:'+heading+'!important}':'');
+}
+async function apply(){
+ const token=++revision;drawControls();persist();$('share-output').hidden=true;
+ const doc=frameDoc();if(doc)styleForFrame(doc);
+ note('見出し：'+fonts[state.h].label+' ／ 本文：'+fonts[state.b].label+'（読み込み中）');
+ const targets=state.view==='samples'?[document]:doc?[doc]:[];
+ const ids=state.view==='samples'?Object.keys(fonts):[...new Set([state.h,state.b])];
+ const result=await Promise.all(targets.flatMap(d=>ids.map(id=>ensureFont(d,id))));
+ if(token!==revision)return;
+ if(!result.length&&frameLoading){note('サイトを読み込み中です。並べて比較からも確認できます。');return}
+ note('見出し：'+fonts[state.h].label+' ／ 本文：'+fonts[state.b].label+(result.some(ok=>!ok)?' — 一部の書体を読み込めません。通信を確認して再度選んでください。':' — 表示中'));
+}
+function select(h,b){state.h=h;state.b=b;apply()}
+function updateSample(){document.querySelectorAll('.sample-body').forEach(p=>p.textContent=$('sample-text').value)}
+for(const [id,f] of Object.entries(fonts)){
+ for(const select of [$('heading'),$('body-font')]){const option=document.createElement('option');option.value=id;option.textContent=f.label;select.appendChild(option)}
+ const article=document.createElement('article');article.className='sample-card';const header=document.createElement('header'),title=document.createElement('strong'),button=document.createElement('button');title.textContent=f.label;button.type='button';button.textContent='この書体で見る';button.addEventListener('click',()=>{state.view='site';select(id,id)});header.append(title,button);
+ const content=document.createElement('div');content.className='sample-content';content.style.fontFamily=f.family;const h=document.createElement('h2');h.textContent='庭木と、暮らしを整える。';const p=document.createElement('p');p.className='sample-body';const mini=document.createElement('div');mini.className='mini';mini.textContent='料金シミュレーター';const number=document.createElement('div');number.className='number';number.textContent='庭木1本 1,000円〜';content.append(h,p,mini,number);article.append(header,content);$('sample-grid').appendChild(article);
+}
+for(const p of presets){const button=document.createElement('button');button.type='button';button.textContent=p[1];button.dataset.preset=p[0];button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>select(p[2],p[3]));$('presets').appendChild(button)}
+$('heading').addEventListener('change',e=>select(e.target.value,state.b));$('body-font').addEventListener('change',e=>select(state.h,e.target.value));
+$('view').addEventListener('change',e=>{state.view=e.target.value;apply()});$('width').addEventListener('change',e=>{state.width=e.target.value;apply()});
+$('page').addEventListener('change',e=>{state.page=e.target.value;frameLoading=true;frame.src=state.page;apply()});
+$('reset').addEventListener('click',()=>select('current','current'));
+$('sample-text').addEventListener('input',updateSample);
+$('share').addEventListener('click',async()=>{
+ const url=shareURL();$('share-url').value=url;$('share-output').hidden=false;
+ try{await navigator.clipboard.writeText(url);$('share-instruction').textContent='コピーしました。このチャットに貼り付けてください。'}catch(e){$('share-url').focus();$('share-url').select();$('share-instruction').textContent='リンクを選択しました。長押し、または Ctrl+C / ⌘C でコピーしてください。'}
+});
+frame.addEventListener('load',()=>{
+ frameLoading=false;const doc=frameDoc();if(!doc){note('サイトのプレビューを開けませんでした。「並べて比較」をお使いください。');return}
+ if(!loadedLinks.has(doc)){
+  loadedLinks.set(doc,true);
+  doc.addEventListener('click',e=>{const a=e.target.closest?.('a');if(!a)return;let url;try{url=new URL(a.href,doc.URL)}catch(error){return}if(url.origin!==location.origin||!['http:','https:'].includes(url.protocol)||a.target==='_blank'||url.pathname.endsWith('font-preview.html')||a.hasAttribute('download')){e.preventDefault();note('比較中のため外部リンクは開きません。お問い合わせは「サイトを開く」からご利用ください。')}},true);
+  doc.addEventListener('submit',e=>{e.preventDefault();note('比較ページでは送信しません。')},true);
+ }
+ const path=new URL(doc.URL).pathname;const matching=[...pages].find(p=>new URL(p,location.href).pathname===path);if(matching)state.page=matching;
+ apply();
+});
+window.addEventListener('hashchange',()=>{const next=readHash();if(next){const change=next.page!==state.page;state=next;if(change){frameLoading=true;frame.src=state.page}apply()}});
+updateSample();drawControls();frame.src=state.page;apply();
+})();
+</script>
+</body>
+</html>

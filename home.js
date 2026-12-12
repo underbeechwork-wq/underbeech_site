@@ -40,19 +40,30 @@ function rateForHeight(type,h){
   return null;
 }
 
-function calc(){
-  if(!$('#serviceSelect')) return {amount:0,detail:'',quoteOnly:false};
-  const type=$('#serviceSelect').value;
-  $('#heightFields').classList.toggle('hidden',!isHeightService(type));
-  $('#areaFields').classList.toggle('hidden',!isAreaService(type));
-  $('#hedgeFields').classList.toggle('hidden',type!=='hedge');
-  $('#handShearsWrap').classList.toggle('hidden',type!=='treeTrim');
-  $('#pineWrap').classList.toggle('hidden',type!=='pruning');
-  $('#treeCountWrap').classList.toggle('hidden',!isHeightService(type));
-  $('#calcCaution').textContent='';
+// Only fields for the selected job affect its estimate.
+function validateQuantity(type){
+  const error = $('#calcError');
+  const visible = isHeightService(type) ? ['treeCount'] :
+    isAreaService(type) ? ['areaSize'] : ['hedgeHeight','hedgeLength','hedgeDepth'];
+  let message = '';
+  for(const field of $$('.calc-form input[type="number"]')){
+    const invalid = visible.includes(field.id) &&
+      (!field.validity.valid || !Number.isFinite(field.valueAsNumber));
+    field.setAttribute('aria-invalid', String(invalid));
+    if(invalid && !message){
+      if(field.id === 'treeCount') message = '本数は1以上の整数で入力してください。';
+      else if(field.id === 'areaSize') message = '施工面積は1㎡以上、0.1㎡単位で入力してください。';
+      else message = '高さ・長さ・奥行きは、それぞれ0.1m以上、0.1m単位で入力してください。';
+    }
+  }
+  error.textContent = message;
+  return !message;
+}
+
+function calculate(type){
   let amount=0, detail='', quoteOnly=false;
   if(isHeightService(type)){
-    const h=$('#treeHeight').value, c=Math.max(1,Number($('#treeCount').value)||1);
+    const h=$('#treeHeight').value, c=$('#treeCount').valueAsNumber;
     let rate=rateForHeight(type,h); const label=$('#treeHeight option:checked').textContent;
     if(rate==null){ quoteOnly=true; detail=`${$('#serviceSelect option:checked').textContent} ${label} × ${c}本`; $('#calcCaution').textContent='この高さは作業条件による差が大きいため、現地確認後のお見積りとなります。'; }
     else {
@@ -64,11 +75,11 @@ function calc(){
       if(type==='treeTrim' && $('#handShears').checked) detail+='（刈込バサミ）';
     }
   } else if(type==='hedge'){
-    const h=Math.max(.1,Number($('#hedgeHeight').value)||.1), l=Math.max(.1,Number($('#hedgeLength').value)||.1), d=Math.max(.1,Number($('#hedgeDepth').value)||.1);
-    const area=h*l; amount=rates.hedge*area; detail=`生垣の刈込 高さ${h}m × 長さ${l}m × 奥行き${d}m（概算${area.toFixed(1)}㎡）`;
+    const h=$('#hedgeHeight').valueAsNumber, l=$('#hedgeLength').valueAsNumber, d=$('#hedgeDepth').valueAsNumber;
+    const area=Math.round(h*l*100)/100; amount=rates.hedge*area; detail=`生垣の刈込 高さ${h}m × 長さ${l}m × 奥行き${d}m（概算${area}㎡）`;
     $('#calcCaution').textContent='生垣は高さ×長さを概算面積として計算しています。奥行き・形状・作業量は正式見積り時に反映します。';
   } else {
-    const a=Math.max(1,Number($('#areaSize').value)||1); let rate=0;
+    const a=$('#areaSize').valueAsNumber; let rate=0;
     if(type==='machineWeed') rate=rates.machineWeed;
     if(type==='manualWeed') rate=rates.manualWeed;
     if(type==='leveling') rate=rates.leveling;
@@ -93,13 +104,36 @@ function calc(){
     detail+=disposalValue==='15000'?'＋処分費（軽トラ満載・軽量物）':'＋処分費（軽トラ満載・丸太など重量物）';
     $('#calcCaution').textContent+=($('#calcCaution').textContent?' ':'')+'処分料金は軽トラック1台・満載時の目安です。種類・重量・量や搬出条件によって変わります。';
   }
-  $('#estimatePrice').textContent=estimatePriceLabel({amount,quoteOnly,disposalQuoteOnly});
-  $('#estimateDetail').textContent=detail;
+  amount=Math.round(amount);
+  if(!Number.isSafeInteger(amount)){
+    $('#calcError').textContent='数量が大きすぎるため試算できません。入力した値をご確認ください。';
+    return null;
+  }
   return {amount,detail,quoteOnly,disposalQuoteOnly};
 }
 
+const estimateItems = [];
+let currentEstimate = null;
 
-const estimateItems=[];
+function refreshEstimate(){
+  const type = $('#serviceSelect').value;
+  $('#heightFields').classList.toggle('hidden', !isHeightService(type));
+  $('#areaFields').classList.toggle('hidden', !isAreaService(type));
+  $('#hedgeFields').classList.toggle('hidden', type !== 'hedge');
+  $('#handShearsWrap').classList.toggle('hidden', type !== 'treeTrim');
+  $('#pineWrap').classList.toggle('hidden', type !== 'pruning');
+  $('#checkRate').href = 'price.html#rate-' + type;
+  const label = $('#serviceSelect option:checked').textContent;
+  $('#serviceName').hidden = label.length < 15;
+  $('#serviceName').textContent = label;
+  $('#calcCaution').textContent = '';
+  $('#addFeedback').textContent = '';
+  currentEstimate = validateQuantity(type) ? calculate(type) : null;
+  $('#estimatePrice').textContent = currentEstimate ? estimatePriceLabel(currentEstimate) : '—';
+  $('#estimateDetail').textContent = currentEstimate ? currentEstimate.detail : '入力内容をご確認ください。';
+  $('#useEstimate').disabled = !currentEstimate;
+  updateEstimateExport();
+}
 
 function estimatePriceLabel(item){
   if(item.quoteOnly && item.disposalQuoteOnly){
@@ -114,60 +148,146 @@ function estimatePriceLabel(item){
   return yen(item.amount);
 }
 
-function renderEstimateItems(){
-  const wrap=$('#estimateItems');
-  const empty=$('#estimateEmpty');
-  const total=$('#estimateTotal');
-  if(!wrap || !total) return;
-
-  wrap.innerHTML='';
-  if(!estimateItems.length){
-    empty?.classList.remove('hidden');
-    total.textContent='0円〜';
-    return;
-  }
-
-  empty?.classList.add('hidden');
-  estimateItems.forEach((item,index)=>{
-    const row=document.createElement('div');
-    row.className='estimate-item';
-    row.innerHTML=`<span class="estimate-item-detail"></span><strong class="estimate-item-price"></strong><button class="estimate-item-remove" type="button" data-estimate-remove="${index}">削除</button>`;
-    row.querySelector('.estimate-item-detail').textContent=item.detail;
-    row.querySelector('.estimate-item-price').textContent=estimatePriceLabel(item);
-    wrap.appendChild(row);
-  });
-
-  const knownTotal=estimateItems.reduce((sum,item)=>sum+item.amount,0);
-  const hasQuoteOnly=estimateItems.some(item=>item.quoteOnly || item.disposalQuoteOnly);
-  if(hasQuoteOnly && knownTotal>0){
-    total.textContent=`${Math.round(knownTotal).toLocaleString('ja-JP')}円〜 ＋ 要お見積り`;
-  }else if(hasQuoteOnly){
-    total.textContent='要お見積り';
-  }else{
-    total.textContent=yen(knownTotal);
-  }
+function totalLabel(items){
+  const known = items.reduce((total,item) => total+item.amount,0);
+  const unpriced = items.some(item => item.quoteOnly || item.disposalQuoteOnly);
+  if(!unpriced) return yen(known);
+  return known ? yen(known)+' ＋ 要お見積り' : '要お見積り';
 }
 
-document.addEventListener('click',(event)=>{
-  const remove=event.target.closest?.('[data-estimate-remove]');
-  if(!remove) return;
-  const index=Number(remove.dataset.estimateRemove);
-  if(Number.isInteger(index)){
-    estimateItems.splice(index,1);
-    renderEstimateItems();
+function renderEstimateItems(){
+  const wrap = $('#estimateItems');
+  wrap.replaceChildren();
+  const count = estimateItems.length;
+  $('#multiEstimate').hidden = count === 0;
+  $('#listHeading').textContent = '追加した作業（'+count+'件）';
+  estimateItems.forEach((item,index) => {
+    const row=document.createElement('div');
+    row.className='estimate-item';
+    row.innerHTML='<span class="estimate-item-detail"></span><strong class="estimate-item-price"></strong><button class="estimate-item-remove" type="button">削除</button>';
+    row.querySelector('.estimate-item-detail').textContent=item.detail;
+    row.querySelector('.estimate-item-price').textContent=estimatePriceLabel(item);
+    const remove=row.querySelector('button');
+    remove.setAttribute('aria-label', (index+1)+'件目の'+item.detail+'を削除');
+    remove.addEventListener('click',()=>{
+      estimateItems.splice(index,1);
+      renderEstimateItems();
+      const buttons=$$('.estimate-item-remove');
+      (buttons[Math.min(index,buttons.length-1)] || $('#useEstimate:not(:disabled)') || $('#serviceSelect')).focus();
+    });
+    wrap.appendChild(row);
+  });
+  $('#estimateTotal').textContent=totalLabel(estimateItems);
+  $('#addFeedback').textContent = count ? '追加済み '+count+'件　合計 '+$('#estimateTotal').textContent : '';
+  updateEstimateExport();
+}
+
+// A single estimate can be used immediately. Once there is a list, only
+// entries deliberately added to it go into the draft (no double counting).
+function updateEstimateExport(){
+  const count=estimateItems.length;
+  const items=count ? estimateItems : currentEstimate ? [currentEstimate] : [];
+  const panel=$('#estimateExport');
+  const mail=$('#mailEstimate');
+  const preview=$('#estimateExportText');
+  $('#estimateExportStatus').textContent='';
+  panel.hidden=!items.length;
+  if(!items.length){
+    preview.value='';
+    mail.removeAttribute('href');
+    return;
   }
-});
+  $('#estimateExportTitle').textContent=count ? '追加した'+count+'件で相談する' : 'この作業について相談する';
+  $('#estimateScope').textContent=count
+    ? '一覧の作業だけをメールに含めます。入力中の作業も含める場合は、先に追加してください。'
+    : 'このまま1件で相談できます。複数の作業をまとめる場合は、1件ずつ見積もりに追加してください。';
+  const lines=['【庭のお手入れ・概算】'];
+  items.forEach((item,i)=>{
+    lines.push((i+1)+'. '+item.detail+'　'+estimatePriceLabel(item));
+  });
+  lines.push('合計目安　'+totalLabel(items));
+  if(items.some(item=>item.disposalQuoteOnly || item.quoteOnly)){
+    lines.push('※要お見積りの費用は合計に含みません。');
+  }
+  lines.push('※正式な料金は現地の状況や作業条件により変わります。');
+  preview.value=lines.join('\n');
+  const subject='mailto:underbeech0601@gmail.com?subject='+encodeURIComponent('庭のお手入れの見積もり相談');
+  const body=['以下の内容で見積もりを相談したいです。','','作業場所（市区町村）　','希望時期　','お名前　','',...lines].join('\r\n');
+  const url=subject+'&body='+encodeURIComponent(body);
+  // Avoid truncating long estimates in mail clients. Always offer a full copy.
+  const fits=url.length<=1900;
+  mail.href=fits ? url : subject;
+  $('#mailLabel').textContent=fits ? 'メールの下書きを作る' : 'メールアプリを開く';
+  $('#mailHelp').textContent=(fits
+    ? 'メールアプリに内訳が入ります。市区町村と希望時期を記入し、写真があれば添付してください。'
+    : '内訳が長いため、先に「見積もり内容をコピー」を押してからメール本文に貼り付けてください。')+'自動送信はされません。';
+}
 
-$('#clearEstimateItems')?.addEventListener('click',()=>{
-  estimateItems.splice(0,estimateItems.length);
-  renderEstimateItems();
-});
+async function copyEstimate(){
+  const field=$('#estimateExportText');
+  if(!field.value) return;
+  let copied=false;
+  if(navigator.clipboard && window.isSecureContext){
+    try{ await navigator.clipboard.writeText(field.value); copied=true; }catch(error){}
+  }
+  if(!copied){
+    $('#copyPreview').open=true;
+    field.focus();
+    field.select();
+    try{ copied=document.execCommand('copy'); }catch(error){}
+  }
+  $('#estimateExportStatus').textContent=copied
+    ? 'コピーしました。メールなどに貼り付けてご利用ください。'
+    : '下の内訳を選択してコピーしてください。';
+  if(copied) sendAnalyticsEvent('estimate_copy',{tool:'price_estimator'});
+}
 
-if($('#serviceSelect')){
-  $('#serviceSelect').addEventListener('change',()=>{ updateHeightOptions(); $('#handShears').checked=false; $('#pineTree').checked=false; calc(); });
-  ['treeHeight','treeCount','areaSize','hedgeHeight','hedgeLength','hedgeDepth','handShears','pineTree','disposalSelect'].forEach(id=>$('#'+id)?.addEventListener('input',calc));
-  $('#useEstimate')?.addEventListener('click',()=>{ const r=calc(); estimateItems.push({amount:r.amount,detail:r.detail,quoteOnly:r.quoteOnly,disposalQuoteOnly:r.disposalQuoteOnly}); renderEstimateItems(); });
-  updateHeightOptions(); calc(); renderEstimateItems();
+const serviceSelect=$('#serviceSelect');
+if(serviceSelect){
+  const requested=new URLSearchParams(window.location.search).get('service');
+  if([...serviceSelect.options].some(option=>option.value===requested)) serviceSelect.value=requested;
+  serviceSelect.addEventListener('change',()=>{
+    updateHeightOptions();
+    $('#handShears').checked=false;
+    $('#pineTree').checked=false;
+    refreshEstimate();
+  });
+  $$('.calc-form input, .calc-form select:not(#serviceSelect)').forEach(field=>field.addEventListener('input',refreshEstimate));
+  $('#useEstimate').addEventListener('click',()=>{
+    refreshEstimate();
+    if(!currentEstimate) return;
+    if(!Number.isSafeInteger(estimateItems.reduce((sum,item)=>sum+item.amount,currentEstimate.amount))){
+      $('#calcError').textContent='合計額が大きすぎるため追加できません。数量をご確認ください。';
+      return;
+    }
+    estimateItems.push(currentEstimate);
+    renderEstimateItems();
+    sendAnalyticsEvent('estimate_check',{tool:'price_estimator'});
+  });
+  $('#clearEstimateItems').addEventListener('click',()=>{
+    estimateItems.length=0;
+    renderEstimateItems();
+    serviceSelect.focus();
+  });
+  $('#copyEstimateDetails').addEventListener('click',copyEstimate);
+  updateHeightOptions();
+  refreshEstimate();
+  $('#calculator').hidden=false;
+}
+
+// Keep the price list collapsed until a visitor selects a specific service.
+if($('#treePrice')){
+  function revealRate(){
+    const target=document.getElementById(window.location.hash.slice(1));
+    if(!target?.matches('details.rate-accordion, details.price-conditions')) return;
+    target.open=true;
+    target.scrollIntoView({block:'start', behavior:'instant'});
+  }
+  window.addEventListener('hashchange',revealRate);
+  $('.rate-jumps a[href="#priceConditions"]')?.addEventListener('click',()=>{
+    $('#priceConditions').open=true;
+  });
+  revealRate();
 }
 
 const mobileMenu=$('#mobileMenu');
@@ -203,14 +323,14 @@ document.addEventListener('keydown',e=>{
     else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
   }
 });
-window.addEventListener('resize',()=>{ if(window.innerWidth>1020 && mobileMenu?.classList.contains('open')) closeMenu({restoreFocus:false}); });
+window.addEventListener('resize',()=>{ if(window.innerWidth>950 && mobileMenu?.classList.contains('open')) closeMenu({restoreFocus:false}); });
 
 const headerEl=$('.header'); const navItems=$$('[data-nav-target]');
-const tracked=['service','price','contact'].map(id=>document.getElementById(id)).filter(Boolean);
+const tracked=$$('main section[id], footer[id]').filter(section=>navItems.some(link=>link.dataset.navTarget===section.id));
 function refreshHeader(){
   if(headerEl) headerEl.classList.toggle('scrolled',window.scrollY>24);
   let current=null; const offset=(headerEl?.offsetHeight||80)+50;
-  tracked.forEach(s=>{ if(window.scrollY+offset>=s.offsetTop) current=s.id; });
+  tracked.forEach(s=>{ if(s.getBoundingClientRect().top<=offset) current=s.id; });
   navItems.forEach(a=>a.classList.toggle('active',a.dataset.navTarget===current));
 }
 window.addEventListener('scroll',refreshHeader,{passive:true}); window.addEventListener('resize',refreshHeader); refreshHeader();
@@ -227,13 +347,6 @@ $$('a[href^="mailto:"]').forEach(link=>{
   link.addEventListener('click',()=>sendAnalyticsEvent('contact_email_click',{contact_method:'email'}));
 });
 
-// 料金シミュレーター利用
-$('#useEstimate')?.addEventListener('click',()=>{
-  sendAnalyticsEvent('estimate_check',{tool:'price_estimator'});
-});
-
-// v38: お問い合わせフォームはGoogleフォーム移行準備のため一時停止中。
-
 // v30: footer phone click analytics
 document.querySelectorAll('a[href^="tel:"]').forEach(link=>{
   link.addEventListener('click',()=>{
@@ -242,65 +355,6 @@ document.querySelectorAll('a[href^="tel:"]').forEach(link=>{
     }
   });
 });
-
-
-// v49: 概算見積もりを Google フォームへ転記するためのコピー機能。
-// フォームは制作途中なので、公開サイト上ではリンクを掲載しません。
-// 将来、Googleフォームの「事前入力したリンク」を受け取った際は、
-// フォーム内の「作業内容の詳細」の entry 番号を確認して事前入力方式へ切り替えます。
-function estimateTextForForm(){
-  if(!estimateItems.length) return '';
-  const lines=['【お見積り内容（ホームページの概算）】'];
-  estimateItems.forEach((item,i)=>{
-    lines.push(`${i+1}. ${item.detail}`);
-    lines.push(`　目安：${estimatePriceLabel(item)}`);
-  });
-  const totalLabel=$('#estimateTotal')?.textContent || '要お見積り';
-  lines.push('',`【合計目安】${totalLabel}`);
-  lines.push('※表示額は概算であり、正式なお見積りでは現地状況・作業条件・搬出費等により変動します。');
-  if(estimateItems.some(item=>item.disposalQuoteOnly)){
-    lines.push('※少量の処分費は別途お見積りです（概算合計には未加算）。');
-  }
-  return lines.join('\n');
-}
-function updateEstimateExport(){
-  const preview=$('#estimateExportText');
-  const copyButton=$('#copyEstimateDetails');
-  if(!preview || !copyButton) return;
-  preview.value=estimateTextForForm() || 'まず「この作業を見積もりに追加」から作業を追加してください。';
-  copyButton.disabled=!estimateItems.length;
-  const status=$('#estimateExportStatus');
-  if(status) status.textContent=estimateItems.length
-    ?`追加済みの${estimateItems.length}件の作業をまとめてコピーできます。`
-    :'複数の作業を追加した場合も、まとめてコピーできます。';
-}
-async function copyEstimateForGoogleForm(){
-  const text=estimateTextForForm();
-  if(!text) return;
-  let copied=false;
-  if(navigator.clipboard && window.isSecureContext){
-    try{ await navigator.clipboard.writeText(text); copied=true; }catch(error){}
-  }
-  if(!copied){
-    const field=$('#estimateExportText');
-    if(field){
-      field.focus();field.select();
-      try{copied=document.execCommand('copy');}catch(error){}
-    }
-  }
-  const status=$('#estimateExportStatus');
-  if(status) status.textContent=copied
-    ?'コピーしました。お問い合わせのメール本文に貼り付けてください。'
-    :'自動コピーが利用できない場合は、上の文章を選択して手動でコピーしてください。';
-  if(copied && typeof sendAnalyticsEvent==='function'){
-    sendAnalyticsEvent('estimate_copy',{tool:'price_estimator'});
-  }
-}
-$('#copyEstimateDetails')?.addEventListener('click',copyEstimateForGoogleForm);
-// renderEstimateItems を拡張して作業リストの追加・削除とコピー欄を常に同期する。
-const renderEstimateItemsV48=renderEstimateItems;
-renderEstimateItems=function(){ renderEstimateItemsV48(); updateEstimateExport(); };
-updateEstimateExport();
 
 
 /* v44: Latest five施工事例, from works/cases.json, with static HTML fallback. */

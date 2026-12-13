@@ -9,6 +9,7 @@
     "url": "works/iruma-azalea-satsuki-trimming-01.html",
     "before": "images/iruma-azalea-satsuki-before.webp",
     "after": "images/iruma-azalea-satsuki-after.webp",
+    "has320": true,
     "has480": true,
     "imageWidth": 1200,
     "imageHeight": 900
@@ -23,6 +24,7 @@
     "url": "works/kawagoe-akamegashiwa-felling-01.html",
     "before": "images/kawagoe-akamegashiwa-before.webp",
     "after": "images/kawagoe-akamegashiwa-after.webp",
+    "has320": true,
     "has480": true,
     "imageWidth": 1200,
     "imageHeight": 900
@@ -37,6 +39,7 @@
     "url": "works/kawagoe-keyaki-felling-01.html",
     "before": "images/kawagoe-keyaki-before.webp",
     "after": "images/kawagoe-keyaki-after.webp",
+    "has320": true,
     "has480": true,
     "imageWidth": 1200,
     "imageHeight": 900
@@ -51,6 +54,7 @@
     "url": "works/fujimino-kinmokusei-height-trimming-01.html",
     "before": "images/fujimino-kinmokusei-before.webp",
     "after": "images/fujimino-kinmokusei-after.webp",
+    "has320": true,
     "has480": true,
     "imageWidth": 1200,
     "imageHeight": 900
@@ -65,6 +69,7 @@
     "url": "works/kawagoe-conifer-height-thinning-01.html",
     "before": "images/kawagoe-conifer-before.webp",
     "after": "images/kawagoe-conifer-after.webp",
+    "has320": true,
     "has480": true,
     "imageWidth": 1200,
     "imageHeight": 900
@@ -79,6 +84,7 @@
     "url": "works/kawagoe-kinmokusei-height-reduction-01.html",
     "before": "images/kawagoe-kinmokusei-before.webp",
     "after": "images/kawagoe-kinmokusei-after.webp",
+    "has320": true,
     "has480": true,
     "imageWidth": 1200,
     "imageHeight": 900
@@ -93,6 +99,7 @@
     "url": "works/akishima-persimmon-pine-garden-01.html",
     "before": "images/akishima-persimmon-before.webp",
     "after": "images/akishima-persimmon-after.webp",
+    "has320": true,
     "has480": true,
     "imageWidth": 1200,
     "imageHeight": 900
@@ -107,6 +114,7 @@
     "url": "works/fujimino-shimatoneriko-pruning-01.html",
     "before": "images/fujimino-shimatoneriko-before.webp",
     "after": "images/fujimino-shimatoneriko-after.webp",
+    "has320": true,
     "has480": true,
     "imageWidth": 1200,
     "imageHeight": 900
@@ -121,6 +129,7 @@
     "url": "works/setagaya-privet-pruning-01.html",
     "before": "images/setagaya-privet-before.webp",
     "after": "images/setagaya-privet-after.webp",
+    "has320": true,
     "has480": true,
     "imageWidth": 1200,
     "imageHeight": 675

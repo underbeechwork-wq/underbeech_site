@@ -365,10 +365,12 @@ function sendAnalyticsEvent(name, params={}){
     figure.append(add('span', '', kind === 'before' ? '施工前' : '施工後'));
     const image = document.createElement('img');
     const prefix = entry[kind].replace(/\.webp$/, '');
-    const thumb = entry.has480 ? prefix + '-480.webp 480w, ' : '';
+    const thumb = (entry.has320 ? prefix + '-320.webp 320w, ' : '') +
+      (entry.has480 ? prefix + '-480.webp 480w, ' : '');
     image.width = entry.imageWidth || 1200;
     image.height = entry.imageHeight || 900;
     image.loading = 'lazy';
+    image.fetchPriority = 'low';
     image.decoding = 'async';
     image.sizes = 'auto, (max-width:700px) 43vw, (max-width:1100px) 41vw, 458px';
     image.srcset = thumb + prefix + '-640.webp 640w, ' + prefix + '-960.webp 960w, ' + entry[kind] + ' 1200w';
@@ -426,7 +428,7 @@ function sendAnalyticsEvent(name, params={}){
   updateButtons();
 
   // The static carousel remains usable if JSON cannot be loaded.
-  fetch('works/cases.json?v=20261213')
+  fetch('works/cases.json?v=20261213b')
     .then(response => {
       if (!response.ok) throw new Error('List unavailable');
       return response.json();

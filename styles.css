@@ -699,13 +699,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 /* v30 footer phone */
-.footer-contact-label{font-size:11px;font-weight:700;letter-spacing:.04em;color:#738076!important}
+.footer-contact-label{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted)!important}
 .footer-contact-label-mail{display:inline-block;margin-top:10px}
 .footer-phone{display:inline-block;font-size:clamp(20px,2vw,28px)!important;font-weight:800!important;line-height:1.3;color:#173c2a!important;letter-spacing:.02em;margin:3px 0}
-.footer-contact-hours{font-size:12px;color:#6d7a70!important}
+.footer-contact-hours{font-size:12px;color:var(--muted)!important}
 .subpage-footer .footer-phone{font-size:20px!important;font-weight:800!important;color:#173c2a!important}
-.subpage-footer .footer-contact-label{font-size:11px;color:#738076!important}
-.subpage-footer .footer-contact-hours{font-size:12px;color:#6d7a70!important}
+.subpage-footer .footer-contact-label{font-size:11px;color:var(--muted)!important}
+.subpage-footer .footer-contact-hours{font-size:12px;color:var(--muted)!important}
 @media(max-width:620px){.footer-phone{font-size:22px!important}.subpage-footer .footer-phone{font-size:20px!important}}
 
 

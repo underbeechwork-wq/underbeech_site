@@ -342,21 +342,6 @@ function sendAnalyticsEvent(name, params={}){
   window.gtag('event', name, params);
 }
 
-// メールリンクのクリック
-$$('a[href^="mailto:"]').forEach(link=>{
-  link.addEventListener('click',()=>sendAnalyticsEvent('contact_email_click',{contact_method:'email'}));
-});
-
-// v30: footer phone click analytics
-document.querySelectorAll('a[href^="tel:"]').forEach(link=>{
-  link.addEventListener('click',()=>{
-    if(typeof window.gtag === 'function'){
-      window.gtag('event','contact_phone_click',{contact_method:'phone'});
-    }
-  });
-});
-
-
 /* v44: Latest five施工事例, from works/cases.json, with static HTML fallback. */
 (() => {
   'use strict';
@@ -379,14 +364,15 @@ document.querySelectorAll('a[href^="tel:"]').forEach(link=>{
     const figure = document.createElement('figure');
     figure.append(add('span', '', kind === 'before' ? '施工前' : '施工後'));
     const image = document.createElement('img');
-    image.src = entry[kind];
     const prefix = entry[kind].replace(/\.webp$/, '');
-    image.srcset = `${prefix}-640.webp 640w, ${prefix}-960.webp 960w, ${entry[kind]} 1200w`;
-    image.sizes = '(max-width:700px) 42vw, (max-width:1100px) 39vw, 440px';
+    const thumb = entry.has480 ? prefix + '-480.webp 480w, ' : '';
     image.width = entry.imageWidth || 1200;
     image.height = entry.imageHeight || 900;
     image.loading = 'lazy';
     image.decoding = 'async';
+    image.sizes = 'auto, (max-width:700px) 43vw, (max-width:1100px) 41vw, 458px';
+    image.srcset = thumb + prefix + '-640.webp 640w, ' + prefix + '-960.webp 960w, ' + entry[kind] + ' 1200w';
+    image.src = prefix + '-640.webp';
     image.alt = `${entry.place} ${entry.service} ${kind === 'before' ? '施工前' : '施工後'}`;
     figure.append(image);
     return figure;
@@ -439,8 +425,8 @@ document.querySelectorAll('a[href^="tel:"]').forEach(link=>{
   section.dataset.carouselReady = 'true';
   updateButtons();
 
-  // The static two-card markup remains usable if JSON cannot be loaded.
-  fetch('works/cases.json?v=20261202')
+  // The static carousel remains usable if JSON cannot be loaded.
+  fetch('works/cases.json?v=20261213')
     .then(response => {
       if (!response.ok) throw new Error('List unavailable');
       return response.json();

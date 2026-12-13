@@ -1010,3 +1010,29 @@ main>.compact-local,main>.v15-works{padding-top:64px;padding-bottom:64px}
 .subpage-body main .service-photo-band figcaption,
 .subpage-body main .work-image-hint{color:var(--muted)}
 .subpage-body main .case-facts dt{color:var(--muted)}
+
+/* Area examples and links in service descriptions. */
+.subpage-body main :is(.detail-card,.faq-item,.note-box,.content-section > p) a:not([class]),
+.subpage-body main .service-detail-link {
+  color:#205638;
+  text-decoration:underline;
+  text-underline-offset:.22em;
+  text-decoration-thickness:1px;
+}
+.subpage-body main .service-detail-link,.case-links {
+  display:block;
+  margin-top:1.15rem;
+  font-size:.94rem;
+  font-weight:700;
+}
+.subpage-hero .local-heading{font-size:clamp(36px,4.8vw,56px);line-height:1.28}
+.local-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.local-comparison figure{margin:0;min-width:0}
+.local-comparison img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.local-comparison figcaption{font-size:.84rem;font-weight:700;color:#354f3f;margin-top:.25rem}
+.estimate-example{font-size:1rem}
+.estimate-example h3{margin:0;line-height:1.6}
+.estimate-example strong{color:#205638;font-size:1.15em}
+@media(max-width:600px){
+  .subpage-hero .local-heading{font-size:min(9.5vw,46px)}
+}

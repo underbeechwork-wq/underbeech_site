@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://underbeech.com/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://underbeech.com/kawagoe.html</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://underbeech.com/works/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://underbeech.com/area.html</loc>
@@ -79,5 +79,9 @@
   <url>
     <loc>https://underbeech.com/works/iruma-azalea-satsuki-trimming-01.html</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://underbeech.com/works/setagaya-ivy-removal-01.html</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>

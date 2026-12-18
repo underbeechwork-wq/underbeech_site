@@ -1,5 +1,20 @@
 [
   {
+    "id": "setagaya-ivy-removal-01",
+    "datePublished": "2026-12-18",
+    "place": "東京都世田谷区",
+    "service": "ツタの除去",
+    "title": "2階のアンテナまで伸びたツタを除去",
+    "summary": "外壁や配管に絡んだツルをすべて取り除き、ツタを根元から切りました。",
+    "url": "works/setagaya-ivy-removal-01.html",
+    "before": "images/setagaya-ivy-before.webp",
+    "after": "images/setagaya-ivy-after.webp",
+    "has320": true,
+    "has480": true,
+    "imageWidth": 1200,
+    "imageHeight": 900
+  },
+  {
     "id": "iruma-azalea-satsuki-trimming-01",
     "datePublished": "2026-12-02",
     "place": "埼玉県入間市",

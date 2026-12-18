@@ -428,7 +428,7 @@ function sendAnalyticsEvent(name, params={}){
   updateButtons();
 
   // The static carousel remains usable if JSON cannot be loaded.
-  fetch('works/cases.json?v=20261213b')
+  fetch('works/cases.json?v=20261218a')
     .then(response => {
       if (!response.ok) throw new Error('List unavailable');
       return response.json();

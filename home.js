@@ -364,6 +364,11 @@ function sendAnalyticsEvent(name, params={}){
     const figure = document.createElement('figure');
     figure.append(add('span', '', kind === 'before' ? '施工前' : '施工後'));
     const image = document.createElement('img');
+    const responsive = entry.responsive?.[kind];
+    if (responsive) {
+      const { width, height, src, srcset } = responsive;
+      Object.assign(image, { width, height, loading: 'lazy', decoding: 'async', sizes: '(max-width:700px) 43vw, 458px', srcset, src });
+    } else {
     const prefix = entry[kind].replace(/\.webp$/, '');
     const thumb = (entry.has320 ? prefix + '-320.webp 320w, ' : '') +
       (entry.has480 ? prefix + '-480.webp 480w, ' : '');
@@ -375,6 +380,7 @@ function sendAnalyticsEvent(name, params={}){
     image.sizes = 'auto, (max-width:700px) 43vw, (max-width:1100px) 41vw, 458px';
     image.srcset = thumb + prefix + '-640.webp 640w, ' + prefix + '-960.webp 960w, ' + entry[kind] + ' 1200w';
     image.src = prefix + '-640.webp';
+    }
     image.alt = `${entry.place} ${entry.service} ${kind === 'before' ? '施工前' : '施工後'}`;
     figure.append(image);
     return figure;
@@ -428,7 +434,7 @@ function sendAnalyticsEvent(name, params={}){
   updateButtons();
 
   // The static carousel remains usable if JSON cannot be loaded.
-  fetch('works/cases.json?v=20261218a')
+  fetch('works/cases.json?v=9abe7c09')
     .then(response => {
       if (!response.ok) throw new Error('List unavailable');
       return response.json();
